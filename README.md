@@ -202,9 +202,7 @@ The system performance will be evaluated through the following experiments:
 
 Bit Error Rate (BER):
 
-\[
-BER = \frac{N_{\text{errors}}}{N_{\text{total bits}}}
-\]
+$$ P_b = Q\left(\sqrt{\frac{2E_b}{N_0}}\right) $$
 
 The results will be used to investigate the effectiveness of frequency hopping in mitigating narrowband interference.
 
