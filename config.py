@@ -1,5 +1,4 @@
-
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 import numpy as np
 
 
@@ -49,7 +48,7 @@ class SimulationConfig:
 
     jammer_frequency: float = 5_000
 
-    jammer_power: float = 0.0           #power in dB of jammer relative to signal
+    jammer_power: float = 0.0
 
     # ==============================
     # 4. Random Seeds
@@ -96,47 +95,58 @@ class SimulationConfig:
         return self.num_bits * self.samples_per_bit
 
     def validate(self):
+
         if self.num_bits <= 0:
             raise ValueError(
                 f"num_bits must be positive, got {self.num_bits}"
             )
+
         if self.bit_rate <= 0:
             raise ValueError(
                 f"bit_rate must be positive, got {self.bit_rate}"
             )
+
         if self.sampling_frequency <= 0:
             raise ValueError(
                 f"sampling_frequency must be positive, "
                 f"got {self.sampling_frequency}"
             )
+
         if self.bits_per_hop <= 0:
             raise ValueError(
                 f"bits_per_hop must be positive, got {self.bits_per_hop}"
             )
+
         if self.num_frequencies != len(self.carrier_frequencies):
             raise ValueError(
                 f"num_frequencies ({self.num_frequencies}) must equal "
                 f"len(carrier_frequencies) "
                 f"({len(self.carrier_frequencies)})"
             )
+
         if self.samples_per_bit < 2:
             raise ValueError(
-                f"samples_per_bit must be >= 2, got {self.samples_per_bit}"
+                f"samples_per_bit must be >= 2, "
+                f"got {self.samples_per_bit}"
             )
+
         if max(self.carrier_frequencies) >= self.sampling_frequency / 2:
             raise ValueError(
                 f"All carrier frequencies must be below Nyquist "
                 f"({self.sampling_frequency / 2} Hz), "
                 f"got max {max(self.carrier_frequencies)} Hz"
             )
+
         if self.modulation != "BPSK":
             raise ValueError(
                 f"modulation must be 'BPSK', got {self.modulation!r}"
             )
+
         if self.hopping_type != "Slow":
             raise ValueError(
                 f"hopping_type must be 'Slow', got {self.hopping_type!r}"
             )
+
         if self.interference_enabled and (
             self.jammer_frequency not in self.carrier_frequencies
         ):
@@ -144,39 +154,30 @@ class SimulationConfig:
                 f"jammer_frequency ({self.jammer_frequency}) must be one of "
                 f"carrier_frequencies {self.carrier_frequencies}"
             )
+
         return True
 
 
-# Default configuration
+# Default Configuration
 DEFAULT_CONFIG = SimulationConfig()
 
 
+# Run Configuration Test
 if __name__ == "__main__":
 
     config = DEFAULT_CONFIG
 
     print("FHSS Simulation Configuration")
-
     print("-----------------------------")
 
     print("Number of bits:", config.num_bits)
-
     print("Bit rate:", config.bit_rate)
-
     print("Sampling frequency:", config.sampling_frequency)
-
     print("Number of frequencies:", config.num_frequencies)
-
     print("Bits per hop:", config.bits_per_hop)
-
     print("Number of hops:", config.num_hops)
-
     print("Bit duration:", config.bit_duration)
-
     print("Hop duration:", config.hop_duration)
-
     print("Samples per bit:", config.samples_per_bit)
-
     print("Total samples:", config.total_samples)
-
     print("Configuration valid:", config.validate())
