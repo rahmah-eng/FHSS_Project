@@ -1,240 +1,232 @@
-# 📡 Slow Frequency Hopping Spread Spectrum (SFHSS) Simulation
+# Slow Frequency Hopping Spread Spectrum (FHSS) Communication System
 
-A Python-based simulation of a **Slow Frequency Hopping Spread Spectrum (SFHSS)** digital communication system using **Binary Phase Shift Keying (BPSK)** modulation.
+A Python-based simulation and performance evaluation of a **Slow Frequency Hopping Spread Spectrum (FHSS)** digital communication system using **Binary Phase Shift Keying (BPSK)** modulation.
 
-The project aims to simulate a complete digital communication chain, investigate the impact of noise and narrowband interference, and evaluate system performance using Bit Error Rate (BER).
+The project investigates the behavior of an FHSS communication link under Additive White Gaussian Noise (AWGN) and narrowband interference, evaluates its Bit Error Rate (BER), and compares its performance with conventional fixed-frequency transmission.
 
 ---
 
-## 📌 Project Overview
+## 1. Project Overview
 
-Frequency Hopping Spread Spectrum (FHSS) is a spread-spectrum technique in which the carrier frequency changes periodically according to a predefined pseudo-random hopping sequence shared between the transmitter and receiver.
+Frequency Hopping Spread Spectrum (FHSS) is a spread-spectrum technique in which the carrier frequency changes according to a pseudo-random hopping sequence shared between the transmitter and receiver.
 
-This project focuses on **Slow Frequency Hopping (SFHSS)**, where multiple data bits are transmitted during each frequency-hopping interval.
+This project implements a Slow Frequency Hopping system in which multiple information bits are transmitted during each hopping interval.
 
-The simulation models a complete communication system consisting of:
+The simulated communication chain consists of:
 
-- **Transmitter:** Random bit generation, PN sequence generation, frequency hopping, and BPSK modulation.
-- **Communication Channel:** AWGN noise and optional narrowband interference.
-- **Receiver:** Frequency de-hopping, BPSK demodulation, and bit recovery.
-- **Performance Analysis:** BER calculation, SNR analysis, and comparison with fixed-frequency transmission.
-- **Dashboard:** Interactive visualization using Streamlit.
+1. **Transmitter:** Binary data generation, PN-based hopping sequence generation, frequency selection, and BPSK modulation.
+2. **Wireless Channel:** AWGN noise and optional narrowband jamming interference.
+3. **Receiver:** Frequency de-hopping, BPSK demodulation, and binary data recovery.
+4. **Performance Evaluation:** BER calculation and comparison under different SNR, interference, and hopping-frequency conditions.
+5. **Interactive Dashboard:** Streamlit-based visualization of simulation parameters, communication performance, and results.
 
-## 🎯 Project Objectives
+## 2. Project Objectives
 
-- Implement a Slow Frequency Hopping Spread Spectrum system using Python.
-- Generate pseudo-random frequency hopping sequences.
+- Understand and simulate the principles of Slow Frequency Hopping Spread Spectrum.
+- Generate a reproducible pseudo-random frequency hopping sequence.
 - Implement BPSK modulation and demodulation.
-- Simulate an AWGN communication channel.
-- Investigate the effect of narrowband interference on communication performance.
-- Implement synchronized frequency de-hopping at the receiver.
-- Calculate and analyze Bit Error Rate (BER).
-- Compare FHSS and conventional fixed-frequency transmission.
-- Visualize simulation results through an interactive Streamlit dashboard.
+- Model an AWGN communication channel.
+- Investigate the impact of narrowband jamming interference.
+- Evaluate BER under different channel conditions.
+- Compare FHSS with fixed-frequency transmission.
+- Study the effect of the number of hopping frequencies on interference resistance.
+- Visualize the system behavior through an interactive dashboard.
 
-## 🏗️ System Architecture
+## 3. System Architecture
 
-The proposed system follows this communication flow:
+The system follows this end-to-end communication flow:
 
 ```text
-                SIMULATION CONFIGURATION
-                       config.py
-                           |
-                           v
-                  +------------------+
-                  |   TRANSMITTER    |
-                  |------------------|
-                  | Random Bit Gen.  |
-                  | PN Sequence Gen. |
-                  | Frequency Hopping|
-                  | BPSK Modulation  |
-                  +------------------+
-                           |
-                           v
-                  +------------------+
-                  | COMMUNICATION    |
-                  | CHANNEL          |
-                  |------------------|
-                  | AWGN Noise       |
-                  | Narrowband       |
-                  | Interference     |
-                  +------------------+
-                           |
-                           v
-                  +------------------+
-                  |    RECEIVER      |
-                  |------------------|
-                  | Frequency        |
-                  | De-hopping       |
-                  | BPSK Demodulation|
-                  | Bit Recovery     |
-                  +------------------+
-                           |
-                           v
-                  +------------------+
-                  | PERFORMANCE      |
-                  | ANALYSIS         |
-                  |------------------|
-                  | BER Calculation  |
-                  | SNR Analysis     |
-                  | System Comparison|
-                  +------------------+
-                           |
-                           v
-                  +------------------+
-                  | STREAMLIT        |
-                  | DASHBOARD        |
-                  +------------------+
+       Binary Information Data
+                 |
+                 v
+       PN Sequence Generation
+                 |
+                 v
+       Frequency Hopping Selection
+                 |
+                 v
+          BPSK Transmitter
+                 |
+                 v
+       Transmitted FHSS Signal
+                 |
+                 v
+       Wireless Communication Channel
+          AWGN + Narrowband Jammer
+                 |
+                 v
+           FHSS Receiver
+                 |
+                 v
+       Frequency De-hopping
+                 |
+                 v
+          BPSK Demodulation
+                 |
+                 v
+        Recovered Binary Data
+                 |
+                 v
+        BER Performance Evaluation
 ```
 
-## ⚙️ Initial Simulation Parameters
+## 4. Simulation Configuration
 
-| Parameter | Value |
-|---|---:|
-| Modulation Scheme | BPSK |
-| Hopping Technique | Slow Frequency Hopping |
-| Number of Bits | 10,000 |
-| Number of Hopping Frequencies | 8 |
-| Bits per Hop | 3 |
-| Bit Rate | 1 kbps |
-| Sampling Frequency | 100 kHz |
-| Initial SNR | 10 dB |
-| PN Generator Seed | 42 |
-| Jammer | Optional Narrowband Interference |
+The simulation is configurable through the system configuration module.
 
-**Available Carrier Frequencies:**
+The main configured parameters include:
 
-```python
-carrier_frequencies = (
-    5000, 7000, 9000, 11000,
-    13000, 15000, 17000, 19000
-)
-```
+- Modulation scheme: BPSK.
+- Hopping technique: Slow FHSS.
+- Number of carrier frequencies: Up to 8.
+- Carrier frequencies: 5, 7, 9, 11, 13, 15, 17, and 19 kHz.
+- Sampling frequency: 100 kHz.
+- Bit rate: 1000 bits/s.
+- Bits per hopping interval: 3.
+- Default number of transmitted bits: 10,000.
+- AWGN channel with configurable SNR.
+- Optional narrowband jammer with configurable frequency and power.
+- Reproducible PN sequence generation using a shared seed.
 
-These are initial development parameters and may be adjusted during testing and performance evaluation.
+The exact simulation values can be adjusted through the configuration and dashboard controls.
 
-## 🧩 Project Structure
+## 5. Performance Evaluation
+
+The project evaluates communication performance using Bit Error Rate:
+
+BER = Number of Erroneous Bits / Total Number of Transmitted Bits
+
+The implemented experiments investigate:
+
+- BER versus SNR.
+- Fixed-frequency versus FHSS transmission.
+- The effect of narrowband jammer interference.
+- The impact of increasing the number of hopping frequencies.
+
+Simulation results are available in the `results/` directory and are visualized through the Streamlit dashboard.
+
+## 6. Interactive Dashboard
+
+The project includes an interactive dashboard developed using Streamlit.
+
+It provides two user modes:
+
+- **Visitor Mode:** A simplified interface for exploring the simulation and its main performance results.
+- **Researcher Mode:** Extended simulation controls, detailed visualizations, spectrogram analysis, and PNG/CSV result downloads.
+
+The dashboard uses the actual simulation modules rather than independent mock communication results.
+
+## 7. Repository Structure
 
 ```text
 FHSS_Project/
 │
-├── config.py              # Centralized simulation configuration
+├── FHSS-Project/
+│   ├── config.py
+│   ├── pn_generator.py
+│   ├── transmitter.py
+│   ├── channel.py
+│   ├── receiver.py
+│   ├── snr_analysis.py
+│   ├── system_simulation.py
+│   └── test/
 │
-├── pn_generator.py        # Pseudo-random sequence generation
-├── transmitter.py         # FHSS transmitter implementation
-├── channel.py             # AWGN and interference models
-├── receiver.py            # De-hopping and BPSK demodulation
+├── FHSS_Streamlit/
+│   └── FHSS_Project/
+│       ├── dashboard.py
+│       ├── home.py
+│       ├── performance.py
+│       ├── theme.py
+│       ├── widgets.py
+│       ├── visualizations/
+│       ├── tests/
+│       ├── requirements.txt
+│       └── .streamlit/
 │
-├── performance.py         # BER and performance analysis
-├── simulation.py          # Main simulation integration
-├── dashboard.py           # Streamlit dashboard
+├── documentation/
+│   └── final_submission/
+│       ├── final_report.docx
+│       ├── final_report.pdf
+│       ├── README.txt
+│       └── assets/
 │
-├── requirements.txt       # Project dependencies
+├── results/
+│   └── fhss_ber_vs_snr.csv
 │
-├── documentation/         # Technical documentation and report
-│
-└── README.md
+├── README.md
+├── requirements.txt
+├── .gitignore
+└── .gitattributes
 ```
 
-## 🛠️ Technologies & Libraries
+## 8. Installation and Execution
 
-- **Python** – Main programming language.
-- **NumPy** – Numerical computations and signal processing arrays.
-- **SciPy** – Scientific computing and signal processing utilities.
-- **Matplotlib** – Signal and performance visualization.
-- **Pandas** – Data handling and analysis.
-- **Streamlit** – Interactive simulation dashboard.
+### Prerequisites
 
-## 🚀 Installation & Setup
+- Python 3.10 or later.
+- pip.
+- Git.
 
-### 1. Clone the Repository
+### Install Dependencies
+
+From the repository root:
 
 ```bash
-git clone https://github.com/rahmah-eng/FHSS_Project.git
-
-cd FHSS_Project
+python -m pip install -r requirements.txt
 ```
 
-### 2. Create a Virtual Environment
+### Run the Interactive Dashboard
+
+From the repository root:
 
 ```bash
-python -m venv .venv
+python -m streamlit run FHSS_Streamlit/FHSS_Project/dashboard.py
 ```
 
-Activate it on Windows:
+### Run the Core Simulation Tests
 
-```bash
-.venv\Scripts\activate
+```powershell
+cd FHSS-Project
+python -m pytest test -q
 ```
 
-### 3. Install Dependencies
+### Run the Dashboard Tests
 
-```bash
-pip install -r requirements.txt
+From the repository root:
+
+```powershell
+python -m pytest FHSS_Streamlit/FHSS_Project/tests -q
 ```
 
-### 4. Run the Simulation
+## 9. Technical Assumptions and Limitations
 
-Once the simulation modules are integrated:
+- The PN hopping sequence is generated using a seeded pseudo-random number generator to ensure reproducibility; it is not implemented using an LFSR.
+- The receiver regenerates the hopping sequence using the shared configuration and seed.
+- Perfect timing synchronization is assumed; a separate synchronization acquisition algorithm is not implemented.
+- The channel model includes AWGN and narrowband interference.
+- Multipath fading and other propagation effects are outside the scope of this simulation.
+- SNR represents waveform SNR, not Eb/N0.
+- A measured BER of zero in a finite simulation means that no bit errors were observed in that run; it does not imply that the theoretical BER is exactly zero.
+- The simulation demonstrates the effect of frequency hopping against the modeled narrowband jammer and should not be interpreted as a guarantee against all interference conditions.
 
-```bash
-python simulation.py
-```
+## 10. Documentation
 
-### 5. Launch the Dashboard
+The final academic report is available in:
 
-```bash
-streamlit run dashboard.py
-```
+`documentation/final_submission/`
 
-## 📊 Performance Evaluation
+It includes the system description, methodology, simulation results, performance analysis, and supporting figures.
 
-The system performance will be evaluated through the following experiments:
+## 11. Academic Project
 
-1. FHSS transmission under AWGN only.
-2. FHSS transmission under AWGN and narrowband interference.
-3. Fixed-frequency transmission under AWGN.
-4. Fixed-frequency transmission under AWGN and narrowband interference.
-5. BER performance under different SNR values.
-6. Comparison between fixed-frequency and FHSS communication systems.
+**Course:** Mobile Communication I
+**Program:** Communications Engineering
+**University:** Benha National University
+**Academic Year:** 2026/2027
 
-**Key Performance Metric:**
-
-Bit Error Rate (BER):
-
-$$
-BER = \frac{N_{\text{errors}}}{N_{\text{total bits}}}
-$$
-
-The results will be used to investigate the effectiveness of frequency hopping in mitigating narrowband interference.
-
-## 👥 Team & Responsibilities
-
-The project is developed by a team of four students.
-
-| Member | Responsibility |
-|---|---|
-| Rahma Abdelaziz Omar | System Architecture, Configuration & Integration |
-| Malak Ahmed Abo Elsoud | PN Generator & FHSS Transmitter |
-| Mariam Ayman Katkat | Communication Channel & FHSS Receiver |
-| Mai Gamal Abd El Maged | BER Analysis, Performance Evaluation & Dashboard |
-
-## 📚 Documentation
-
-Project documentation, theoretical background, implementation details, simulation results, and final report will be maintained in the `documentation/` directory.
-
-## 📌 Project Status
-
-**Currently under development.**
-
-The implementation, integration, testing, and performance evaluation stages are being carried out progressively.
+**Project Title:** Design and Performance Evaluation of a Slow Frequency Hopping Spread Spectrum (FHSS) Communication System.
 
 ---
 
-**Course Project – Mobile Communications**
-
-**Topic:** Slow Frequency Hopping Spread Spectrum (SFHSS)
-
-**Programming Language:** Python
-
-**Repository:** [FHSS_Project](https://github.com/rahmah-eng/FHSS_Project)
+For further technical details, simulation methodology, and experimental results, please refer to the final project report in the documentation directory.
