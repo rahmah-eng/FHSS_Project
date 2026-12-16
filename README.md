@@ -157,6 +157,10 @@ FHSS_Project/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
+├── fig2_first_nine_bits.csv
+├── fig2_first_nine_bits.png
+├── fig3_receiver_decision_distribution.csv
+├── fig3_receiver_decision_distribution.png
 └── .gitattributes
 ```
 
