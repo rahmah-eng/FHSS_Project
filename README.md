@@ -129,6 +129,7 @@ FHSS_Project/
 │   ├── channel.py
 │   ├── receiver.py
 │   ├── snr_analysis.py
+│   ├── diagnostic_analysis.py
 │   ├── system_simulation.py
 │   └── test/
 │
